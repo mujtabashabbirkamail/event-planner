@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-check"></i> Event Planner</h1>
+            <p class="subtitle">Plan and organize your events</p>
+        </header>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <h3>Completed</h3>
+                    <p id="completed-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h3>Upcoming</h3>
+                    <p id="upcoming-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div>
+                    <h3>Total Guests</h3>
+                    <p id="total-guests">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-alt"></i>
+                <div>
+                    <h3>Total Events</h3>
+                    <p id="total-events">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-plus-circle"></i> Plan New Event</h2>
+                </div>
+                
+                <div class="event-form">
+                    <div class="form-group">
+                        <label for="event-title"><i class="fas fa-heading"></i> Event Title</label>
+                        <input type="text" id="event-title" placeholder="Enter event title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-type"><i class="fas fa-tag"></i> Event Type</label>
+                        <select id="event-type">
+                            <option value="birthday">🎂 Birthday</option>
+                            <option value="wedding">💍 Wedding</option>
+                            <option value="meeting">🤝 Meeting</option>
+                            <option value="conference">🎤 Conference</option>
+                            <option value="party">🎉 Party</option>
+                            <option value="holiday">🏖️ Holiday</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-date"><i class="fas fa-calendar-alt"></i> Date & Time</label>
+                        <input type="datetime-local" id="event-date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-location"><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <input type="text" id="event-location" placeholder="Enter location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-guests"><i class="fas fa-users"></i> Number of Guests</label>
+                        <input type="number" id="event-guests" placeholder="50" min="1" max="1000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-budget"><i class="fas fa-money-bill"></i> Budget ($)</label>
+                        <input type="number" id="event-budget" placeholder="1000" min="0" max="1000000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-flag"></i> Status</label>
+                        <div class="status-buttons">
+                            <button class="status-btn active" data-status="planning">
+                                <i class="fas fa-pencil-alt"></i> Planning
+                            </button>
+                            <button class="status-btn" data-status="upcoming">
+                                <i class="fas fa-clock"></i> Upcoming
+                            </button>
+                            <button class="status-btn" data-status="completed">
+                                <i class="fas fa-check-circle"></i> Completed
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-notes"><i class="fas fa-sticky-note"></i> Notes</label>
+                        <textarea id="event-notes" placeholder="Add event details..." rows="4"></textarea>
+                    </div>
+                    
+                    <button id="add-event-btn" class="add-btn">
+                        <i class="fas fa-plus"></i> Add Event
+                    </button>
+                </div>
+                
+                <div class="quick-add">
+                    <h3><i class="fas fa-bolt"></i> Quick Add</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-event="Team Meeting (Meeting)">
+                            <i class="fas fa-plus"></i> Team Meeting
+                        </button>
+                        <button class="quick-btn" data-event="Birthday Party (Birthday)">
+                            <i class="fas fa-plus"></i> Birthday Party
+                        </button>
+                        <button class="quick-btn" data-event="Conference (Conference)">
+                            <i class="fas fa-plus"></i> Conference
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-calendar-week"></i> Event Calendar</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-event" placeholder="Search events...">
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="planning">Planning</button>
+                        <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                        <button class="filter-btn" data-filter="birthday">Birthday</button>
+                        <button class="filter-btn" data-filter="wedding">Wedding</button>
+                    </div>
+                    <div class="sort-buttons">
+                        <select id="sort-events">
+                            <option value="date">Date</option>
+                            <option value="guests">Guests</option>
+                            <option value="budget">Budget</option>
+                            <option value="title">Title</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="events-container" id="events-container">
+                    <div class="empty-events">
+                        <div class="empty-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <h3>No events planned yet</h3>
+                        <p>Plan your first event using the form on the left!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clear-section">
+            <button id="clear-all-btn" class="clear-btn">
+                <i class="fas fa-trash"></i> Clear All Events
+            </button>
+            <button id="export-btn" class="export-btn">
+                <i class="fas fa-download"></i> Export Event Calendar
+            </button>
+        </div>
+
+        <footer>
+            <p>Made with <i class="fas fa-heart"></i> using Vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Event</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-event-id">
+                <div class="form-group">
+                    <label for="edit-title">Event Title</label>
+                    <input type="text" id="edit-title">
+                </div>
+                <div class="form-group">
+                    <label for="edit-type">Event Type</label>
+                    <select id="edit-type">
+                        <option value="birthday">Birthday</option>
+                        <option value="wedding">Wedding</option>
+                        <option value="meeting">Meeting</option>
+                        <option value="conference">Conference</option>
+                        <option value="party">Party</option>
+                        <option value="holiday">Holiday</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-date">Date & Time</label>
+                    <input type="datetime-local" id="edit-date">
+                </div>
+                <div class="form-group">
+                    <label for="edit-location">Location</label>
+                    <input type="text" id="edit-location">
+                </div>
+                <div class="form-group">
+                    <label for="edit-guests">Number of Guests</label>
+                    <input type="number" id="edit-guests" min="1" max="1000">
+                </div>
+                <div class="form-group">
+                    <label for="edit-budget">Budget ($)</label>
+                    <input type="number" id="edit-budget" min="0" max="1000000">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <div class="status-buttons">
+                        <button class="status-btn" data-edit-status="planning">
+                            <i class="fas fa-pencil-alt"></i> Planning
+                        </button>
+                        <button class="status-btn" data-edit-status="upcoming">
+                            <i class="fas fa-clock"></i> Upcoming
+                        </button>
+                        <button class="status-btn" data-edit-status="completed">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-notes">Notes</label>
+                    <textarea id="edit-notes" rows="4"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button id="update-event-btn" class="update-btn">
+                        <i class="fas fa-check"></i> Update Event
+                    </button>
+                    <button id="cancel-edit-btn" class="cancel-btn">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
